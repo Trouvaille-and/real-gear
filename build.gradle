@@ -1,0 +1,28 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+
+version = '0.1.0'
+group = 'real.gear'
+base.archivesName = 'real-gear'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+tasks.named('jar', Jar) {
+    from('README.md')
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+neoForge {
+    version = '21.1.268'
+
+    runs {
+        client { client() }
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'real_gear'
+        }
+    }
+    mods {
+        real_gear { sourceSet sourceSets.main }
+    }
+}
