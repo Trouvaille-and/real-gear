@@ -5,6 +5,7 @@ license="All Rights Reserved"
 modId="real_gear"
 version="0.1.0"
 displayName="REAL · 穿戴与负重"
+logoFile="real-icon.png"
 description="衣物保温、湿度、背包和负重"
 [[dependencies.real_gear]]
 modId="neoforge"
